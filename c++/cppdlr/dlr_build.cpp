@@ -18,6 +18,8 @@
 #include "utils.hpp"
 #include "dlr_kernels.hpp"
 #include <algorithm>
+#include <cmath>
+#include <limits>
 #include <numbers>
 
 using namespace std;
@@ -27,12 +29,27 @@ using std::numbers::pi;
 
 namespace cppdlr {
 
+  namespace {
+
+    // Imaginary frequency cutoff max(ceil(lambda), 20), clamped to the range of int. Converting
+    // ceil(lambda) > INT_MAX to int is undefined behavior (INT_MIN, hence nmax = 20, on x86-64;
+    // INT_MAX on ARM64). The clamped cutoff, nu_max = (2 INT_MAX - 1) pi ~ 1.35e10 for fermions,
+    // still exceeds lambda for lambda up to ~1.35e10.
+    int nmax_of_lambda(double lambda) {
+      constexpr int int_max = std::numeric_limits<int>::max();
+      double n              = std::ceil(lambda);
+      if (!(n < static_cast<double>(int_max))) return int_max;
+      return std::max(static_cast<int>(n), 20);
+    }
+
+  } // namespace
+
   fineparams::fineparams(double lambda, int p)
      : // TODO: make alt constructor in which iommax is a parameter
 
        lambda(lambda),
        p(p),
-       nmax(max((int)ceil(lambda), 20)), // TODO: is this a good choice?
+       nmax(nmax_of_lambda(lambda)), // TODO: is max(ceil(lambda), 20) a good choice?
        npom(static_cast<int>(max(ceil(log(lambda) / log(2.0)), 1.0))),
        npt(static_cast<int>(max(ceil(log(lambda) / log(2.0)) - 2, 1.0))),
        nom(2 * p * npom),
@@ -271,6 +288,47 @@ namespace cppdlr {
       }
       return kmat;
     }
+  }
+
+  nda::matrix<dcomplex> build_k_if(nda::vector_const_view<int> n, nda::vector_const_view<double> om, statistic_t statistic) {
+
+    auto kmat = nda::matrix<dcomplex>(n.size(), om.size());
+    for (int i = 0; i < n.size(); ++i) {
+      for (int j = 0; j < om.size(); ++j) { kmat(i, j) = k_if(n(i), om(j), statistic); }
+    }
+    return kmat;
+  }
+
+  nda::vector<int> build_if_fine(int nmax, statistic_t statistic, int npt) {
+
+    if (nmax < 1) throw std::runtime_error("Choose nmax >= 1.");
+    if (npt < 1) throw std::runtime_error("Choose npt >= 1.");
+
+    // Non-negative half of the grid: n = 0, ..., nmax - 1 (fermionic case) or
+    // n = 1, ..., nmax (bosonic case), in panels of npt indices with spacing 2^j
+    int nfirst = (statistic == Fermion ? 0 : 1);
+    int nlast  = (statistic == Fermion ? nmax - 1 : nmax);
+
+    auto half = std::vector<int>{};
+    long nn   = nfirst;
+    for (long step = 1; nn < nlast; step *= 2) {
+      for (int i = 0; i < npt && nn < nlast; ++i, nn += step) half.push_back(static_cast<int>(nn));
+    }
+    half.push_back(nlast);
+
+    // Mirror to negative frequencies, n -> -n-1 (fermionic case) or n -> -n
+    // (bosonic case), and include n = 0 in the bosonic case
+    int nh    = half.size();
+    int shift = (statistic == Fermion ? 1 : 0);
+    int mid   = (statistic == Fermion ? 0 : 1);
+    auto n    = nda::vector<int>(2 * nh + mid);
+    for (int i = 0; i < nh; ++i) {
+      n(nh - 1 - i)   = -half[i] - shift;
+      n(nh + mid + i) = half[i];
+    }
+    if (mid == 1) n(nh) = 0;
+
+    return n;
   }
 
   nda::vector<double> build_dlr_rf(double lambda, double eps, bool symmetrize) {
