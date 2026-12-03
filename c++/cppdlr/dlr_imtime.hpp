@@ -723,6 +723,18 @@ namespace cppdlr {
     nda::vector_const_view<double> get_itnodes() const { return dlr_it; };
     double get_itnodes(int i) const { return dlr_it(i); };
 
+    /**
+    * @brief Get indices of the DLR imaginary time nodes in the symmetrized fine
+    * imaginary time grid
+    *
+    * @return Indices of the DLR imaginary time nodes in the fine grid
+    *
+    * @note Being integers, the indices identify the node set exactly, e.g. for
+    * hashing or comparing grids across toolchains. They are computed on each call,
+    * see recover_itnodes_idx.
+    */
+    nda::vector<int> get_itnodes_idx() const { return recover_itnodes_idx(lambda_, dlr_it); }
+
     /** Access DLR imaginary real frequency nodes*/
     /**
     * @brief Get DLR real frequency nodes
@@ -768,6 +780,9 @@ namespace cppdlr {
     */
     int rank() const { return r; }
     double lambda() const { return lambda_; }
+
+    /** Whether the DLR frequencies are symmetrized, see cppdlr::is_symmetrized */
+    bool is_symmetrized() const { return cppdlr::is_symmetrized(dlr_rf); }
 
     /**
     * @brief Get inner product matrix
@@ -915,7 +930,7 @@ namespace cppdlr {
     }
 
     private:
-    double lambda_;
+    double lambda_ = 0;
     int r;                      ///< DLR rank
     nda::vector<double> dlr_rf; ///< DLR frequencies
     nda::vector<double> dlr_it; ///< DLR imaginary time nodes

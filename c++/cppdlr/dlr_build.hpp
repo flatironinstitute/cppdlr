@@ -173,4 +173,41 @@ namespace cppdlr {
   */
   nda::vector<double> build_dlr_rf(double lambda, double eps);
 
+  /**
+  * @brief Recover the indices of the DLR imaginary time nodes in the symmetrized
+  * fine imaginary time grid
+  *
+  * The symmetrized fine grid is the unsymmetrized one plus the point tau=beta/2, so
+  * it indexes the nodes of symmetrized and unsymmetrized DLR grids alike.
+  *
+  * @param[in] lambda DLR cutoff parameter
+  * @param[in] dlr_it DLR imaginary time nodes in relative format, as returned by
+  * imtime_ops::get_itnodes
+  *
+  * @return Indices of the DLR imaginary time nodes in the fine grid
+  *
+  * @note Nodes are matched to their nearest fine grid point; throws if a node is
+  * further than 1e-12 from the grid. This is the case for nodes built by
+  * cppdlr 1.0.x, which used a different fine grid.
+  */
+  nda::vector<int> recover_itnodes_idx(double lambda, nda::vector_const_view<double> dlr_it);
+
+  /**
+  * @brief Check whether a DLR frequency grid is symmetrized, i.e. mirror-symmetric
+  * about omega=0
+  *
+  * This holds for the grids built with SYM, including those of cppdlr <= 1.3.0,
+  * which lack the omega=0 node and hence have even rank. Those cannot be passed
+  * to imtime_ops with SYM, which requires odd rank.
+  *
+  * @param[in] dlr_rf DLR frequencies, sorted in ascending order
+  *
+  * @return True if the grid is non-empty and mirror-symmetric
+  *
+  * @note Symmetrized grids mirror bit for bit, as the negative half of the fine
+  * frequency grid is the negated positive half. A relative deviation of 1e-12 is
+  * allowed nonetheless.
+  */
+  bool is_symmetrized(nda::vector_const_view<double> dlr_rf);
+
 } // namespace cppdlr

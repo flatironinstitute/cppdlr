@@ -313,4 +313,35 @@ namespace cppdlr {
 
   nda::vector<double> build_dlr_rf(double lambda, double eps) { return build_dlr_rf(lambda, eps, NONSYM); }
 
+  nda::vector<int> recover_itnodes_idx(double lambda, nda::vector_const_view<double> dlr_it) {
+
+    int r = dlr_it.size();
+    if (r == 0) return {};
+
+    auto t     = std::get<0>(build_it_fine(fineparams(lambda), SYM));
+    auto igrid = range(t.size());
+    auto idx   = nda::vector<int>(r);
+
+    // Nearest-neighbor match: stored nodes may differ from the grid in the last few digits
+    for (int l = 0; l < r; ++l) {
+      auto dist = [&](long i) { return std::abs(t(i) - dlr_it(l)); };
+      idx(l)    = *std::ranges::min_element(igrid, {}, dist);
+      if (not(dist(idx(l)) <= 1e-12)) // true for NaN
+        throw std::runtime_error(
+           "Could not match the DLR imaginary time nodes to the fine grid for the given lambda. "
+           "They may stem from an incompatible version of cppdlr.");
+    }
+
+    return idx;
+  }
+
+  bool is_symmetrized(nda::vector_const_view<double> dlr_rf) {
+
+    int r = dlr_rf.size();
+
+    auto is_mirrored = [&](long i) { return std::abs(dlr_rf(i) + dlr_rf(r - 1 - i)) <= 1e-12 * std::abs(dlr_rf(i)); };
+
+    return r > 0 and std::ranges::all_of(range(r), is_mirrored);
+  }
+
 } // namespace cppdlr

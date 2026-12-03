@@ -1266,3 +1266,61 @@ TEST(imtime_ops, it2if) {
     EXPECT_LT(err, 5e-13);
   }
 }
+
+/**
+* @brief Test that the fine grid indices of the DLR imaginary time nodes identify
+* the nodes exactly, and the detection of symmetrized grids
+*/
+TEST(imtime_ops, itnodes_idx) {
+
+  double eps = 1e-10; // DLR tolerance
+
+  for (auto lambda : {100.0, 1000.0}) {
+
+    // The indices refer to the symmetrized fine grid for both kinds of DLR grid
+    auto [t, w] = build_it_fine(fineparams(lambda), SYM);
+
+    for (bool symmetrize : {SYM, NONSYM}) {
+
+      auto dlr_rf = build_dlr_rf(lambda, eps, symmetrize);
+      auto itops  = imtime_ops(lambda, dlr_rf, symmetrize);
+      auto idx    = itops.get_itnodes_idx();
+
+      EXPECT_EQ(itops.is_symmetrized(), symmetrize);
+      EXPECT_EQ(imfreq_ops(lambda, dlr_rf, Fermion, symmetrize).is_symmetrized(), symmetrize);
+
+      EXPECT_EQ(idx.size(), itops.rank());
+      for (int i = 1; i < idx.size(); ++i) { EXPECT_LT(idx(i - 1), idx(i)); }
+
+      // The nodes are copies of fine grid entries, so equality is exact
+      for (int i = 0; i < idx.size(); ++i) { EXPECT_EQ(t(idx(i)), itops.get_itnodes(i)); }
+    }
+  }
+}
+
+/**
+* @brief Test that the fine grid index recovery tolerates rounding in the nodes and
+* rejects nodes that are not on the fine grid
+*/
+TEST(imtime_ops, recover_itnodes_idx) {
+
+  double lambda = 1000;
+  double eps    = 1e-10;
+
+  auto itops = imtime_ops(lambda, build_dlr_rf(lambda, eps));
+  auto idx   = itops.get_itnodes_idx();
+
+  // Nodes off by two ulps still match
+  auto it = nda::vector<double>(itops.get_itnodes());
+  for (auto &x : it) x = std::nextafter(std::nextafter(x, 1.0), 1.0);
+  EXPECT_NE(it, itops.get_itnodes());
+  EXPECT_EQ_ARRAY(recover_itnodes_idx(lambda, it), idx);
+
+  // The fine grid of a different lambda does not contain the nodes
+  EXPECT_THROW(recover_itnodes_idx(10.0, itops.get_itnodes()), std::runtime_error);
+
+  it(0) = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_THROW(recover_itnodes_idx(lambda, it), std::runtime_error);
+
+  EXPECT_EQ(imtime_ops().get_itnodes_idx().size(), 0);
+}

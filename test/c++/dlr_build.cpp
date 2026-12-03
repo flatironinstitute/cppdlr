@@ -101,3 +101,27 @@ TEST(dlr_build, symmetric_fixed_points) {
   EXPECT_EQ(t_non.size(), fine.nt);
   EXPECT_EQ(w_non.size(), fine.nt);
 }
+
+/**
+* @brief Test the detection of symmetrized DLR frequency grids
+*/
+TEST(dlr_build, is_symmetrized) {
+
+  double eps = 1e-10;
+
+  for (double lambda : {10.0, 100.0, 1000.0, 10000.0}) {
+    EXPECT_FALSE(is_symmetrized(build_dlr_rf(lambda, eps)));
+    EXPECT_TRUE(is_symmetrized(build_dlr_rf(lambda, eps, SYM)));
+  }
+
+  // Symmetrized grids from cppdlr <= 1.3.0 contain mirror pairs only, hence have even
+  // rank. Mimic one by dropping omega=0 from a symmetrized grid.
+  auto rf = build_dlr_rf(1000.0, eps, SYM);
+  int r   = rf.size();
+  EXPECT_EQ(rf(r / 2), 0.0);
+
+  auto rf_legacy = nda::concatenate(rf(nda::range(0, r / 2)), rf(nda::range(r / 2 + 1, r)));
+  EXPECT_TRUE(is_symmetrized(rf_legacy));
+
+  EXPECT_FALSE(is_symmetrized(nda::vector<double>{}));
+}

@@ -242,6 +242,9 @@ namespace cppdlr {
     double lambda() const { return lambda_; }
     statistic_t get_statistic() const { return statistic; }
 
+    /** Whether the DLR frequencies are symmetrized, see cppdlr::is_symmetrized */
+    bool is_symmetrized() const { return cppdlr::is_symmetrized(dlr_rf); }
+
     private:
     double lambda_;                   ///< Energy cutoff divided by temperature
     statistic_t statistic;            ///< Particle statistic: Fermion or Boson
