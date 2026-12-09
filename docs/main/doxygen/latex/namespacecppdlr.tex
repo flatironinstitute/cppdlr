@@ -42,6 +42,10 @@ nda\+::vector$<$ double $>$ \mbox{\hyperlink{namespacecppdlr_a07f27d33c07f080317
 \begin{DoxyCompactList}\small\item\em Construct DLR basis by obtaining DLR frequencies. \end{DoxyCompactList}\item 
 nda\+::vector$<$ double $>$ \mbox{\hyperlink{namespacecppdlr_ace84f47b6cc94a562dfd5207791c27b0}{build\+\_\+dlr\+\_\+rf}} (double lambda, double eps)
 \begin{DoxyCompactList}\small\item\em Construct DLR basis by obtaining DLR frequencies. \end{DoxyCompactList}\item 
+nda\+::vector$<$ int $>$ \mbox{\hyperlink{namespacecppdlr_a6a555f8b3720154c4880d0302c6d2f26}{recover\+\_\+itnodes\+\_\+idx}} (double lambda, nda\+::vector\+\_\+const\+\_\+view$<$ double $>$ dlr\+\_\+it)
+\begin{DoxyCompactList}\small\item\em Recover the indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacecppdlr_afb026a623d11ce177d1c4907d4d2c1a5}{is\+\_\+symmetrized}} (nda\+::vector\+\_\+const\+\_\+view$<$ double $>$ dlr\+\_\+rf)
+\begin{DoxyCompactList}\small\item\em Check whether a DLR frequency grid is symmetrized, i.\+e. mirror-\/symmetric about omega=0. \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Ht $>$ \newline
 requires (std\+::floating\+\_\+point$<$Ht$>$ \texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|} nda\+::\+Memory\+Matrix$<$Ht$>$)}\\auto \mbox{\hyperlink{namespacecppdlr_a02424caf43ace0c3330b2fa03f706400}{free\+\_\+gf}} (double beta, \mbox{\hyperlink{classcppdlr_1_1imtime__ops}{imtime\+\_\+ops}} const \&itops, Ht const \&h, double mu=0, bool time\+\_\+order=false)
 \begin{DoxyCompactList}\small\item\em Compute free-\/particle imaginary time Green\textquotesingle{}s function for a given Hamiltonian. \end{DoxyCompactList}\item 
@@ -724,6 +728,29 @@ Error is given as an estimate of the maximum absolute value of the difference be
 
 {\ttfamily kmat} should be computed using the function get\+\_\+kfine with composite Chebyshev grids produced by get\+\_\+omfine and get\+\_\+tfine 
 \end{DoxyNote}
+\Hypertarget{namespacecppdlr_afb026a623d11ce177d1c4907d4d2c1a5}\label{namespacecppdlr_afb026a623d11ce177d1c4907d4d2c1a5} 
+\index{cppdlr@{cppdlr}!is\_symmetrized@{is\_symmetrized}}
+\index{is\_symmetrized@{is\_symmetrized}!cppdlr@{cppdlr}}
+\doxysubsubsection{\texorpdfstring{is\_symmetrized()}{is\_symmetrized()}}
+{\footnotesize\ttfamily bool cppdlr\+::is\+\_\+symmetrized (\begin{DoxyParamCaption}\item[{nda\+::vector\+\_\+const\+\_\+view$<$ double $>$}]{dlr\+\_\+rf }\end{DoxyParamCaption})}
+
+
+
+Check whether a DLR frequency grid is symmetrized, i.\+e. mirror-\/symmetric about omega=0. 
+
+This holds for the grids built with SYM, including those of cppdlr \texorpdfstring{$<$}{<}= 1.\+3.\+0, which lack the omega=0 node and hence have even rank. Those cannot be passed to \doxylink{classcppdlr_1_1imtime__ops}{imtime\+\_\+ops} with SYM, which requires odd rank.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em dlr\+\_\+rf} & DLR frequencies, sorted in ascending order\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the grid is non-\/empty and mirror-\/symmetric
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Symmetrized grids mirror bit for bit, as the negative half of the fine frequency grid is the negated positive half. A relative deviation of 1e-\/12 is allowed nonetheless. 
+\end{DoxyNote}
 \Hypertarget{namespacecppdlr_af8f77e12b089b5ddb5b5b3cda18cf623}\label{namespacecppdlr_af8f77e12b089b5ddb5b5b3cda18cf623} 
 \index{cppdlr@{cppdlr}!k\_if@{k\_if}}
 \index{k\_if@{k\_if}!cppdlr@{cppdlr}}
@@ -1013,6 +1040,31 @@ Tuple of (1) matrix whose rows are leading {\ttfamily r} vectors in orthogonal b
 The symmetrization condition is that if A(i,\+:), the ith row of A, is selected as a pivot, then A(m-\/i-\/1,\+:) is also selected as a pivot. Here, m is the row dimension of A, and A is zero-\/indexed. A can have an odd number of rows if and only if {\ttfamily r} is odd, and in this case the middle row (index (m-\/1)/2) of A is automatically selected as a pivot.
 
 {\ttfamily r} may be as large as n+1, where n is the column dimension of A -- one more than the largest meaningful rank. Mirror-\/paired rows are selected two at a time, so if A has no self-\/symmetric row (m even) the number of selected rows is even, and spanning a row space of odd dimension n requires selecting n+1 rows. The last of these is linearly dependent on the others, so its basis vector and its entry of the returned norms vector are meaningless; only the pivots should be used. The symmetrized fermionic Matsubara grid is constructed this way; see \doxylink{classcppdlr_1_1imfreq__ops}{imfreq\+\_\+ops}. 
+\end{DoxyNote}
+\Hypertarget{namespacecppdlr_a6a555f8b3720154c4880d0302c6d2f26}\label{namespacecppdlr_a6a555f8b3720154c4880d0302c6d2f26} 
+\index{cppdlr@{cppdlr}!recover\_itnodes\_idx@{recover\_itnodes\_idx}}
+\index{recover\_itnodes\_idx@{recover\_itnodes\_idx}!cppdlr@{cppdlr}}
+\doxysubsubsection{\texorpdfstring{recover\_itnodes\_idx()}{recover\_itnodes\_idx()}}
+{\footnotesize\ttfamily nda\+::vector$<$ int $>$ cppdlr\+::recover\+\_\+itnodes\+\_\+idx (\begin{DoxyParamCaption}\item[{double}]{lambda,  }\item[{nda\+::vector\+\_\+const\+\_\+view$<$ double $>$}]{dlr\+\_\+it }\end{DoxyParamCaption})}
+
+
+
+Recover the indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid. 
+
+The symmetrized fine grid is the unsymmetrized one plus the point tau=beta/2, so it indexes the nodes of symmetrized and unsymmetrized DLR grids alike.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em lambda} & DLR cutoff parameter \\
+\hline
+\mbox{\texttt{ in}}  & {\em dlr\+\_\+it} & DLR imaginary time nodes in relative format, as returned by \doxylink{classcppdlr_1_1imtime__ops_ae20e69067cc04e37fe8448e8d1088776}{imtime\+\_\+ops\+::get\+\_\+itnodes}\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Indices of the DLR imaginary time nodes in the fine grid
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Nodes are matched to their nearest fine grid point; throws if a node is further than 1e-\/12 from the grid. This is the case for nodes built by cppdlr 1.\+0.\+x, which used a different fine grid. 
 \end{DoxyNote}
 \Hypertarget{namespacecppdlr_a373b198ea4a2d60eb80052dc0d4ae229}\label{namespacecppdlr_a373b198ea4a2d60eb80052dc0d4ae229} 
 \index{cppdlr@{cppdlr}!rel2abs@{rel2abs}}

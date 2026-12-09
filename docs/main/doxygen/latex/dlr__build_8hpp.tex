@@ -43,4 +43,8 @@ std\+::tuple$<$ double, double $>$ \mbox{\hyperlink{namespacecppdlr_a9b0726a01d8
 nda\+::vector$<$ double $>$ \mbox{\hyperlink{namespacecppdlr_a07f27d33c07f08031768f0844d14724e}{cppdlr\+::build\+\_\+dlr\+\_\+rf}} (double lambda, double eps, bool symmetrize)
 \begin{DoxyCompactList}\small\item\em Construct DLR basis by obtaining DLR frequencies. \end{DoxyCompactList}\item 
 nda\+::vector$<$ double $>$ \mbox{\hyperlink{namespacecppdlr_ace84f47b6cc94a562dfd5207791c27b0}{cppdlr\+::build\+\_\+dlr\+\_\+rf}} (double lambda, double eps)
-\begin{DoxyCompactList}\small\item\em Construct DLR basis by obtaining DLR frequencies. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Construct DLR basis by obtaining DLR frequencies. \end{DoxyCompactList}\item 
+nda\+::vector$<$ int $>$ \mbox{\hyperlink{namespacecppdlr_a6a555f8b3720154c4880d0302c6d2f26}{cppdlr\+::recover\+\_\+itnodes\+\_\+idx}} (double lambda, nda\+::vector\+\_\+const\+\_\+view$<$ double $>$ dlr\+\_\+it)
+\begin{DoxyCompactList}\small\item\em Recover the indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacecppdlr_afb026a623d11ce177d1c4907d4d2c1a5}{cppdlr\+::is\+\_\+symmetrized}} (nda\+::vector\+\_\+const\+\_\+view$<$ double $>$ dlr\+\_\+rf)
+\begin{DoxyCompactList}\small\item\em Check whether a DLR frequency grid is symmetrized, i.\+e. mirror-\/symmetric about omega=0. \end{DoxyCompactList}\end{DoxyCompactItemize}

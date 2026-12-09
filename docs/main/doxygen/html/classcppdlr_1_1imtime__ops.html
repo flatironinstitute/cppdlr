@@ -160,6 +160,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ae20e69067cc04e37fe8448e8d1088776"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec1395480d77a2f400b62171e553b0f4" id="r_aec1395480d77a2f400b62171e553b0f4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcppdlr_1_1imtime__ops.html#aec1395480d77a2f400b62171e553b0f4">get_itnodes</a> (int i) const</td></tr>
 <tr class="separator:aec1395480d77a2f400b62171e553b0f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06df3bc27edea224162c65f0a087705b" id="r_a06df3bc27edea224162c65f0a087705b"><td class="memItemLeft" align="right" valign="top">nda::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcppdlr_1_1imtime__ops.html#a06df3bc27edea224162c65f0a087705b">get_itnodes_idx</a> () const</td></tr>
+<tr class="memdesc:a06df3bc27edea224162c65f0a087705b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid.  <br /></td></tr>
+<tr class="separator:a06df3bc27edea224162c65f0a087705b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae5f9dc847c716f5d8b0ea92d56777263" id="r_ae5f9dc847c716f5d8b0ea92d56777263"><td class="memItemLeft" align="right" valign="top">nda::vector_const_view&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcppdlr_1_1imtime__ops.html#ae5f9dc847c716f5d8b0ea92d56777263">get_rfnodes</a> () const</td></tr>
 <tr class="memdesc:ae5f9dc847c716f5d8b0ea92d56777263"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get DLR real frequency nodes.  <br /></td></tr>
 <tr class="separator:ae5f9dc847c716f5d8b0ea92d56777263"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -182,6 +185,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a88f437cb31c98929ab8a1e6dadb174aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a401521dedc309ca12c1ec345da983c80" id="r_a401521dedc309ca12c1ec345da983c80"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcppdlr_1_1imtime__ops.html#a401521dedc309ca12c1ec345da983c80">lambda</a> () const</td></tr>
 <tr class="separator:a401521dedc309ca12c1ec345da983c80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c25901f9d83eb5972ad0ed285071eaa" id="r_a4c25901f9d83eb5972ad0ed285071eaa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcppdlr_1_1imtime__ops.html#a4c25901f9d83eb5972ad0ed285071eaa">is_symmetrized</a> () const</td></tr>
+<tr class="separator:a4c25901f9d83eb5972ad0ed285071eaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c9211118869fa15b9d1e3092d97b716" id="r_a2c9211118869fa15b9d1e3092d97b716"><td class="memItemLeft" align="right" valign="top">nda::matrix_const_view&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcppdlr_1_1imtime__ops.html#a2c9211118869fa15b9d1e3092d97b716">get_ipmat</a> () const</td></tr>
 <tr class="memdesc:a2c9211118869fa15b9d1e3092d97b716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get inner product matrix.  <br /></td></tr>
 <tr class="separator:a2c9211118869fa15b9d1e3092d97b716"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1236,6 +1241,35 @@ template&lt;nda::MemoryArray T, nda::Scalar S = nda::get_value_t&lt;T&gt;&gt; </
 
 </div>
 </div>
+<a id="a06df3bc27edea224162c65f0a087705b" name="a06df3bc27edea224162c65f0a087705b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06df3bc27edea224162c65f0a087705b">&#9670;&#160;</a></span>get_itnodes_idx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">nda::vector&lt; int &gt; cppdlr::imtime_ops::get_itnodes_idx </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid. </p>
+<dl class="section return"><dt>Returns</dt><dd>Indices of the DLR imaginary time nodes in the fine grid</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Being integers, the indices identify the node set exactly, e.g. for hashing or comparing grids across toolchains. They are computed on each call, see recover_itnodes_idx. </dd></dl>
+
+</div>
+</div>
 <a id="ae5f9dc847c716f5d8b0ea92d56777263" name="ae5f9dc847c716f5d8b0ea92d56777263"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae5f9dc847c716f5d8b0ea92d56777263">&#9670;&#160;</a></span>get_rfnodes() <span class="overload">[1/2]</span></h2>
 
@@ -1396,6 +1430,32 @@ minimization," arXiv:2310.01266 (2023).</p>
 
 <p>Initialization for inner product method. </p>
 <p>This method is called automatically the first time the innerprod method is called, but it may also be called manually to avoid the additional overhead in the first inner product call. </p>
+
+</div>
+</div>
+<a id="a4c25901f9d83eb5972ad0ed285071eaa" name="a4c25901f9d83eb5972ad0ed285071eaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c25901f9d83eb5972ad0ed285071eaa">&#9670;&#160;</a></span>is_symmetrized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cppdlr::imtime_ops::is_symmetrized </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Whether the DLR frequencies are symmetrized, see <a class="el" href="namespacecppdlr.html#afb026a623d11ce177d1c4907d4d2c1a5" title="Check whether a DLR frequency grid is symmetrized, i.e. mirror-symmetric about omega=0.">cppdlr::is_symmetrized</a> </p>
 
 </div>
 </div>

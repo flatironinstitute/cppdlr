@@ -2,6 +2,35 @@
 
 # Changelog
 
+## Version 1.4.0
+
+This update reworks the symmetrized DLR grids and contains additional functionality and build system improvements.
+
+We thank all contributors: Jason Kaye, Hugo U. R. Strand, Nils Wentzell
+
+### New features
+* Add free function `recover_itnodes_idx`, giving the indices of DLR imaginary time nodes in the symmetrized fine time grid. That grid is the unsymmetrized one plus `tau=beta/2`, so it indexes symmetrized and unsymmetrized DLR grids alike. Being integers, the indices identify the node set exactly across toolchains, e.g. for hashing. It throws for nodes built by cppdlr 1.0.x, which used a different fine imaginary time grid
+* Add `imtime_ops::get_itnodes_idx` accessor returning those indices for the nodes of the object
+* Add free function `is_symmetrized`, checking whether a DLR frequency grid is mirror-symmetric about `omega=0`, and the corresponding `imtime_ops::is_symmetrized` and `imfreq_ops::is_symmetrized` accessors
+* `pivrgs_sym` supports an odd number of rows, selecting the self-symmetric middle row as a single self-paired pivot
+* `build_rf_fine` and `build_it_fine` take an optional `symmetrize` argument, adding the self-symmetric point `omega=0` or `tau=beta/2` to the fine grid, and take `fineparams` by const reference
+
+### Symmetrized DLR grids
+* Symmetrized grids now always include the self-symmetric fixed point as a single self-paired node: `omega=0` in real frequency, `tau=beta/2` in imaginary time, and `n=0` in the bosonic Matsubara grid. This removes the near-degenerate pair of frequencies straddling `omega=0` and improves the conditioning of the DLR fit matrices by several orders of magnitude. Unsymmetrized grids are unchanged
+* The symmetrized DLR rank is now odd
+* The symmetrized fermionic Matsubara grid has `r + 1` nodes and is inverted by least squares
+* `imtime_ops` with `SYM` throws for DLR frequencies of even rank, as every symmetrized grid from cppdlr <= 1.3.0 has
+
+### Other changes
+* Reuse the Hilbert transforms in the imaginary time convolution
+
+### cmake
+* fmt is linked against the test targets only and is no longer a dependency of the installed library
+* Support an externally provided fmt dependency
+* Build `cppdlr_c` with `-fno-semantic-interposition` on ELF
+* Bump the fmt version to 12.2.0
+
+
 ## Version 1.3.0
 
 This update contains additional functionality, bug fixes, and build system improvements.

@@ -52,6 +52,8 @@ nda\+::vector\+\_\+const\+\_\+view$<$ double $>$ \mbox{\hyperlink{classcppdlr_1_
 \begin{DoxyCompactList}\small\item\em Get DLR imaginary time nodes. \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{classcppdlr_1_1imtime__ops_aec1395480d77a2f400b62171e553b0f4}{get\+\_\+itnodes}} (int i) const
 \item 
+nda\+::vector$<$ int $>$ \mbox{\hyperlink{classcppdlr_1_1imtime__ops_a06df3bc27edea224162c65f0a087705b}{get\+\_\+itnodes\+\_\+idx}} () const
+\begin{DoxyCompactList}\small\item\em Get indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid. \end{DoxyCompactList}\item 
 nda\+::vector\+\_\+const\+\_\+view$<$ double $>$ \mbox{\hyperlink{classcppdlr_1_1imtime__ops_ae5f9dc847c716f5d8b0ea92d56777263}{get\+\_\+rfnodes}} () const
 \begin{DoxyCompactList}\small\item\em Get DLR real frequency nodes. \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{classcppdlr_1_1imtime__ops_ac58745b133d7a289d897c920ee89f671}{get\+\_\+rfnodes}} (int i) const
@@ -67,6 +69,8 @@ nda\+::vector\+\_\+const\+\_\+view$<$ int $>$ \mbox{\hyperlink{classcppdlr_1_1im
 int \mbox{\hyperlink{classcppdlr_1_1imtime__ops_a88f437cb31c98929ab8a1e6dadb174aa}{rank}} () const
 \begin{DoxyCompactList}\small\item\em Get DLR rank. \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{classcppdlr_1_1imtime__ops_a401521dedc309ca12c1ec345da983c80}{lambda}} () const
+\item 
+bool \mbox{\hyperlink{classcppdlr_1_1imtime__ops_a4c25901f9d83eb5972ad0ed285071eaa}{is\+\_\+symmetrized}} () const
 \item 
 nda\+::matrix\+\_\+const\+\_\+view$<$ double $>$ \mbox{\hyperlink{classcppdlr_1_1imtime__ops_a2c9211118869fa15b9d1e3092d97b716}{get\+\_\+ipmat}} () const
 \begin{DoxyCompactList}\small\item\em Get inner product matrix. \end{DoxyCompactList}\item 
@@ -537,6 +541,22 @@ DLR imaginary time nodes
 \doxysubsubsection{\texorpdfstring{get\_itnodes()}{get\_itnodes()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
 {\footnotesize\ttfamily double cppdlr\+::imtime\+\_\+ops\+::get\+\_\+itnodes (\begin{DoxyParamCaption}\item[{int}]{i }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
 
+\Hypertarget{classcppdlr_1_1imtime__ops_a06df3bc27edea224162c65f0a087705b}\label{classcppdlr_1_1imtime__ops_a06df3bc27edea224162c65f0a087705b} 
+\index{cppdlr::imtime\_ops@{cppdlr::imtime\_ops}!get\_itnodes\_idx@{get\_itnodes\_idx}}
+\index{get\_itnodes\_idx@{get\_itnodes\_idx}!cppdlr::imtime\_ops@{cppdlr::imtime\_ops}}
+\doxysubsubsection{\texorpdfstring{get\_itnodes\_idx()}{get\_itnodes\_idx()}}
+{\footnotesize\ttfamily nda\+::vector$<$ int $>$ cppdlr\+::imtime\+\_\+ops\+::get\+\_\+itnodes\+\_\+idx (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get indices of the DLR imaginary time nodes in the symmetrized fine imaginary time grid. 
+
+\begin{DoxyReturn}{Returns}
+Indices of the DLR imaginary time nodes in the fine grid
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Being integers, the indices identify the node set exactly, e.\+g. for hashing or comparing grids across toolchains. They are computed on each call, see recover\+\_\+itnodes\+\_\+idx. 
+\end{DoxyNote}
 \Hypertarget{classcppdlr_1_1imtime__ops_ae5f9dc847c716f5d8b0ea92d56777263}\label{classcppdlr_1_1imtime__ops_ae5f9dc847c716f5d8b0ea92d56777263} 
 \index{cppdlr::imtime\_ops@{cppdlr::imtime\_ops}!get\_rfnodes@{get\_rfnodes}}
 \index{get\_rfnodes@{get\_rfnodes}!cppdlr::imtime\_ops@{cppdlr::imtime\_ops}}
@@ -605,7 +625,13 @@ Inner product of f and g
 
 Initialization for inner product method. 
 
-This method is called automatically the first time the innerprod method is called, but it may also be called manually to avoid the additional overhead in the first inner product call. \Hypertarget{classcppdlr_1_1imtime__ops_a401521dedc309ca12c1ec345da983c80}\label{classcppdlr_1_1imtime__ops_a401521dedc309ca12c1ec345da983c80} 
+This method is called automatically the first time the innerprod method is called, but it may also be called manually to avoid the additional overhead in the first inner product call. \Hypertarget{classcppdlr_1_1imtime__ops_a4c25901f9d83eb5972ad0ed285071eaa}\label{classcppdlr_1_1imtime__ops_a4c25901f9d83eb5972ad0ed285071eaa} 
+\index{cppdlr::imtime\_ops@{cppdlr::imtime\_ops}!is\_symmetrized@{is\_symmetrized}}
+\index{is\_symmetrized@{is\_symmetrized}!cppdlr::imtime\_ops@{cppdlr::imtime\_ops}}
+\doxysubsubsection{\texorpdfstring{is\_symmetrized()}{is\_symmetrized()}}
+{\footnotesize\ttfamily bool cppdlr\+::imtime\+\_\+ops\+::is\+\_\+symmetrized (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Whether the DLR frequencies are symmetrized, see \doxylink{namespacecppdlr_afb026a623d11ce177d1c4907d4d2c1a5}{cppdlr\+::is\+\_\+symmetrized} \Hypertarget{classcppdlr_1_1imtime__ops_a401521dedc309ca12c1ec345da983c80}\label{classcppdlr_1_1imtime__ops_a401521dedc309ca12c1ec345da983c80} 
 \index{cppdlr::imtime\_ops@{cppdlr::imtime\_ops}!lambda@{lambda}}
 \index{lambda@{lambda}!cppdlr::imtime\_ops@{cppdlr::imtime\_ops}}
 \doxysubsubsection{\texorpdfstring{lambda()}{lambda()}}
